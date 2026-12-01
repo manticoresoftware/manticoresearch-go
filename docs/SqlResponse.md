@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Hits** | **map[string]interface{}** |  | 
 **Took** | Pointer to **float32** |  | [optional] 
 **TimedOut** | Pointer to **bool** |  | [optional] 
+**Scroll** | Pointer to **string** | Scroll token to be used fo pagination | [optional] 
 
 ## Methods
 
@@ -96,6 +97,31 @@ SetTimedOut sets TimedOut field to given value.
 `func (o *SqlResponse) HasTimedOut() bool`
 
 HasTimedOut returns a boolean if a field has been set.
+
+### GetScroll
+
+`func (o *SqlResponse) GetScroll() string`
+
+GetScroll returns the Scroll field if non-nil, zero value otherwise.
+
+### GetScrollOk
+
+`func (o *SqlResponse) GetScrollOk() (*string, bool)`
+
+GetScrollOk returns a tuple with the Scroll field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScroll
+
+`func (o *SqlResponse) SetScroll(v string)`
+
+SetScroll sets Scroll field to given value.
+
+### HasScroll
+
+`func (o *SqlResponse) HasScroll() bool`
+
+HasScroll returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

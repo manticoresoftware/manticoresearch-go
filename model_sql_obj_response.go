@@ -25,6 +25,8 @@ type SqlObjResponse struct {
 	Hits map[string]interface{} `json:"hits"`
 	Took *float32 `json:"took,omitempty"`
 	TimedOut *bool `json:"timed_out,omitempty"`
+	// Scroll token to be used fo pagination
+	Scroll *string `json:"scroll,omitempty"`
 }
 
 type _SqlObjResponse SqlObjResponse
@@ -135,6 +137,38 @@ func (o *SqlObjResponse) SetTimedOut(v bool) {
 	o.TimedOut = &v
 }
 
+// GetScroll returns the Scroll field value if set, zero value otherwise.
+func (o *SqlObjResponse) GetScroll() string {
+	if o == nil || IsNil(o.Scroll) {
+		var ret string
+		return ret
+	}
+	return *o.Scroll
+}
+
+// GetScrollOk returns a tuple with the Scroll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SqlObjResponse) GetScrollOk() (*string, bool) {
+	if o == nil || IsNil(o.Scroll) {
+		return nil, false
+	}
+	return o.Scroll, true
+}
+
+// HasScroll returns a boolean if a field has been set.
+func (o *SqlObjResponse) HasScroll() bool {
+	if o != nil && !IsNil(o.Scroll) {
+		return true
+	}
+
+	return false
+}
+
+// SetScroll gets a reference to the given string and assigns it to the Scroll field.
+func (o *SqlObjResponse) SetScroll(v string) {
+	o.Scroll = &v
+}
+
 func (o SqlObjResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -151,6 +185,9 @@ func (o SqlObjResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TimedOut) {
 		toSerialize["timed_out"] = o.TimedOut
+	}
+	if !IsNil(o.Scroll) {
+		toSerialize["scroll"] = o.Scroll
 	}
 	return toSerialize, nil
 }

@@ -18,11 +18,15 @@ import (
 // checks if the AggBucketsResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AggBucketsResult{}
 
-// AggBucketsResult Aggregation group returned under `aggregations`
+// AggBucketsResult One aggregation result. It is either BUCKET-shaped or METRIC-shaped, never both: which one depends on the aggregation that was requested. 
 type AggBucketsResult struct {
 	Buckets interface{} `json:"buckets,omitempty"`
 	// Pagination cursor returned by composite aggregations
 	AfterKey map[string]interface{} `json:"after_key,omitempty"`
+	Value interface{} `json:"value,omitempty"`
+	// String rendering of `value`, returned alongside it by `median_absolute_deviation`. 
+	ValueAsString *string `json:"value_as_string,omitempty"`
+	Values interface{} `json:"values,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,6 +114,104 @@ func (o *AggBucketsResult) SetAfterKey(v map[string]interface{}) {
 	o.AfterKey = v
 }
 
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AggBucketsResult) GetValue() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.Value
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AggBucketsResult) GetValueOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.Value) {
+		return nil, false
+	}
+	return &o.Value, true
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *AggBucketsResult) HasValue() bool {
+	if o != nil && !IsNil(o.Value) {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given interface{} and assigns it to the Value field.
+func (o *AggBucketsResult) SetValue(v interface{}) {
+	o.Value = v
+}
+
+// GetValueAsString returns the ValueAsString field value if set, zero value otherwise.
+func (o *AggBucketsResult) GetValueAsString() string {
+	if o == nil || IsNil(o.ValueAsString) {
+		var ret string
+		return ret
+	}
+	return *o.ValueAsString
+}
+
+// GetValueAsStringOk returns a tuple with the ValueAsString field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AggBucketsResult) GetValueAsStringOk() (*string, bool) {
+	if o == nil || IsNil(o.ValueAsString) {
+		return nil, false
+	}
+	return o.ValueAsString, true
+}
+
+// HasValueAsString returns a boolean if a field has been set.
+func (o *AggBucketsResult) HasValueAsString() bool {
+	if o != nil && !IsNil(o.ValueAsString) {
+		return true
+	}
+
+	return false
+}
+
+// SetValueAsString gets a reference to the given string and assigns it to the ValueAsString field.
+func (o *AggBucketsResult) SetValueAsString(v string) {
+	o.ValueAsString = &v
+}
+
+// GetValues returns the Values field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AggBucketsResult) GetValues() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.Values
+}
+
+// GetValuesOk returns a tuple with the Values field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AggBucketsResult) GetValuesOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.Values) {
+		return nil, false
+	}
+	return &o.Values, true
+}
+
+// HasValues returns a boolean if a field has been set.
+func (o *AggBucketsResult) HasValues() bool {
+	if o != nil && !IsNil(o.Values) {
+		return true
+	}
+
+	return false
+}
+
+// SetValues gets a reference to the given interface{} and assigns it to the Values field.
+func (o *AggBucketsResult) SetValues(v interface{}) {
+	o.Values = v
+}
+
 func (o AggBucketsResult) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -125,6 +227,15 @@ func (o AggBucketsResult) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AfterKey) {
 		toSerialize["after_key"] = o.AfterKey
+	}
+	if o.Value != nil {
+		toSerialize["value"] = o.Value
+	}
+	if !IsNil(o.ValueAsString) {
+		toSerialize["value_as_string"] = o.ValueAsString
+	}
+	if o.Values != nil {
+		toSerialize["values"] = o.Values
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -150,6 +261,9 @@ func (o *AggBucketsResult) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "buckets")
 		delete(additionalProperties, "after_key")
+		delete(additionalProperties, "value")
+		delete(additionalProperties, "value_as_string")
+		delete(additionalProperties, "values")
 		o.AdditionalProperties = additionalProperties
 	}
 

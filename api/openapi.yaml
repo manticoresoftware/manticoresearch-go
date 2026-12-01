@@ -1038,6 +1038,7 @@ components:
                 sort:
                 - field1: null
                   order: asc
+          x-java-json-include-non-empty: true
         expressions:
           additionalProperties:
             type: string
@@ -1595,13 +1596,20 @@ components:
       - doc_count
     aggBucketsResult:
       additionalProperties: {}
-      description: Aggregation group returned under `aggregations`
+      description: |
+        One aggregation result. It is either BUCKET-shaped or METRIC-shaped, never both: which one depends on the aggregation that was requested.
       properties:
         buckets: {}
         after_key:
           additionalProperties: false
           description: Pagination cursor returned by composite aggregations
           type: object
+        value: {}
+        value_as_string:
+          description: |
+            String rendering of `value`, returned alongside it by `median_absolute_deviation`.
+          type: string
+        values: {}
     searchResponse:
       description: |
         Response object containing search results. For conversational search requests that include a `chat` object, the optional chat fields below are also populated.
@@ -1644,6 +1652,13 @@ components:
             - key: 9
               doc_count: 954
               status: unavailable
+          avg_price:
+            value: 30.5
+          price_percentiles:
+            values:
+            - key: 50
+              value: 30.5
+              value_as_string: "30.5"
         conversation_uuid: docs-chat-001
       properties:
         took:
@@ -1656,7 +1671,7 @@ components:
           additionalProperties:
             $ref: "#/components/schemas/aggBucketsResult"
           description: |
-            Aggregated search results grouped by the specified criteria. Each named aggregation typically contains a `buckets` array (or keyed map) of bucket objects with `key`, `doc_count`, and optional `status`.
+            Aggregated search results, keyed by aggregation name. A bucket aggregation contributes a `buckets` array (or keyed map) of bucket objects; a metric aggregation contributes a `value` or `values` instead. See `aggBucketsResult`.
           example:
             sizes:
               buckets:
@@ -1673,6 +1688,13 @@ components:
               - key: 9
                 doc_count: 954
                 status: unavailable
+            avg_price:
+              value: 30.5
+            price_percentiles:
+              values:
+              - key: 50
+                value: 30.5
+                value_as_string: "30.5"
         hits:
           $ref: "#/components/schemas/searchResponse_hits"
         profile:
@@ -1759,6 +1781,9 @@ components:
           type: number
         timed_out:
           type: boolean
+        scroll:
+          description: Scroll token to be used fo pagination
+          type: string
       required:
       - hits
     sqlResponse:

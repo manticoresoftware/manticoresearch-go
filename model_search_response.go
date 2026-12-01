@@ -24,7 +24,7 @@ type SearchResponse struct {
 	Took *int32 `json:"took,omitempty"`
 	// Indicates whether the search operation timed out
 	TimedOut *bool `json:"timed_out,omitempty"`
-	// Aggregated search results grouped by the specified criteria. Each named aggregation typically contains a `buckets` array (or keyed map) of bucket objects with `key`, `doc_count`, and optional `status`. 
+	// Aggregated search results, keyed by aggregation name. A bucket aggregation contributes a `buckets` array (or keyed map) of bucket objects; a metric aggregation contributes a `value` or `values` instead. See `aggBucketsResult`. 
 	Aggregations map[string]AggBucketsResult `json:"aggregations,omitempty"`
 	Hits *SearchResponseHits `json:"hits,omitempty"`
 	// Profile information about the search execution, if profiling is enabled
